@@ -10,6 +10,8 @@ from wallet import price_in_cents
 
 offers = Blueprint("offers", __name__)
 OUTSTANDING_GIFT_STATUSES = (GIFT_AVAILABLE, GIFT_RESERVED)
+MAX_DESCRIPTION_LENGTH = 160
+MEAL_PHOTOS = {photo for _, _, _, photo in STARTER_MENU}
 
 
 @offers.get("/api/offers")
@@ -41,6 +43,7 @@ def list_offers():
     return jsonify([
         {
             "id": offer.id, "title": offer.title, "venue": name, "venue_id": offer.venue_id, "address": address,
+            "description": offer.description, "photo": offer.photo,
             "normal": offer.normal_price, "student": offer.student_price,
             "normal_cents": price_in_cents(offer.normal_price, round_legacy=True),
             "student_cents": price_in_cents(offer.student_price, round_legacy=True), "waiting": count,
@@ -61,7 +64,10 @@ def map_venues():
 
 @offers.get("/api/menu-template")
 def menu_template():
-    return jsonify([{"title": title, "price_cents": cents} for title, cents in STARTER_MENU])
+    return jsonify([
+        {"title": title, "price_cents": cents, "description": description, "photo": photo}
+        for title, cents, description, photo in STARTER_MENU
+    ])
 
 
 def venue_coordinates(data):
@@ -79,6 +85,16 @@ def venue_coordinates(data):
     return latitude, longitude
 
 
+def meal_details(data, offer):
+    description = data.get("description", offer.description if offer is not None else None) or ""
+    if not isinstance(description, str) or len(description.strip()) > MAX_DESCRIPTION_LENGTH:
+        abort(400, f"Description must be at most {MAX_DESCRIPTION_LENGTH} characters.")
+    photo = data.get("photo", offer.photo if offer is not None else None) or None
+    if photo is not None and (not isinstance(photo, str) or photo not in MEAL_PHOTOS):
+        abort(400, "Choose one of the available meal photos.")
+    return {"description": description.strip() or None, "photo": photo}
+
+
 def offer_fields(data, offer=None):
     title = text_field(data, "title", "Meal name", 80) if "title" in data or offer is None else offer.title
     normal_input = data.get("normal_price", offer.normal_price if offer is not None else None)
@@ -89,7 +105,8 @@ def offer_fields(data, offer=None):
         abort(400, "Enter non-negative prices with at most two decimal places.")
     if student > normal:
         abort(400, "Student price must be between zero and the normal price.")
-    return {"title": title, "normal_price": normal / 100, "student_price": student / 100}
+    return {"title": title, "normal_price": normal / 100, "student_price": student / 100,
+            **meal_details(data, offer)}
 
 
 def owned_offer(offer_id):
@@ -166,9 +183,8 @@ def edit_offer(offer_id):
         fields = offer_fields(data, offer)
         if fields["title"] != offer.title and has_outstanding_gifts(offer.id):
             abort(409, "Complete all gifted meals before changing this meal name.")
-        offer.title = fields["title"]
-        offer.normal_price = fields["normal_price"]
-        offer.student_price = fields["student_price"]
+        for field, value in fields.items():
+            setattr(offer, field, value)
     return jsonify(message="Offer updated.")
 
 
@@ -205,6 +221,7 @@ def venue_offers():
     return jsonify([
         {
             "id": offer.id, "title": offer.title, "venue": offer.venue.name, "approved": offer.venue.approved,
+            "description": offer.description, "photo": offer.photo,
             "normal": offer.normal_price, "student": offer.student_price, "active": offer.active,
             "outstanding_gifts": outstanding.get(offer.id, 0),
         }
