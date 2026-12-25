@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/* Design tokens. Each one becomes a Tailwind utility, for example bg-brand or text-muted. */
+@theme {
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-page: #f5f6f2;
+  --color-surface: #fff;
+  --color-ink: #20372f;
+  --color-muted: #60716a;
+  --color-line: #dce3dc;
+  --color-field: #aebcb1;
+  --color-brand: #245d48;
+  --color-brand-dark: #173c30;
+  --color-brand-soft: #e2efe4;
+  --color-tint: #f2f5f1;
+  --color-gold: #eeba64;
+  --color-focus: #a85a1d;
+  --color-danger: #8a362f;
+  --color-danger-soft: #f9e8e4;
+  --color-warning: #6a491b;
+  --color-warning-soft: #faedcf;
+  --radius-card: .85rem;
+  --radius-control: .65rem;
+
+  --animate-pass-card: pass-card-in .42s cubic-bezier(.2, .8, .25, 1) both;
+  --animate-pass-check: pass-check-in .48s cubic-bezier(.2, .8, .25, 1) both;
+  --animate-scan: scanner-sweep 1.9s ease-in-out infinite alternate;
+
+  @keyframes pass-card-in {
+    from { opacity: 0; transform: translateY(12px) scale(.98); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pass-check-in {
+    from { opacity: 0; transform: scale(.55); }
+    65% { opacity: 1; transform: scale(1.1); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes scanner-sweep { from { top: 7%; } to { top: 93%; } }
+}
+
+/* Element defaults shared by every page. */
+@layer base {
+  /* Without the bounce at the end of a page, no strip of page colour can appear under the footer. */
+  html { overscroll-behavior-y: none; }
+  body { @apply bg-page text-ink font-sans leading-normal; }
+  #root { @apply flex min-h-dvh flex-col; }
+  h1, h2, h3, p, dd { @apply wrap-anywhere; }
+  h1 { @apply text-3xl/tight font-bold tracking-tight sm:text-4xl/tight; }
+  h2, h3 { @apply text-lg/snug font-bold tracking-tight; }
+
+  button {
+    @apply min-h-11 cursor-pointer rounded-control border border-transparent bg-brand px-3.5 py-2
+      font-semibold text-white transition-colors hover:bg-brand-dark
+      disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  button, input, select, textarea, a { @apply focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus; }
+  label { @apply grid min-w-0 gap-1.5 text-sm font-semibold; }
+  input:not([type="checkbox"]), select, textarea {
+    @apply min-h-11 w-full min-w-0 rounded-lg border border-field bg-white px-3 py-2 text-base text-ink
+      placeholder:text-muted;
+  }
+  input[type="checkbox"] { @apply size-4.5 shrink-0 accent-brand; }
+  dialog { @apply m-auto; }
+}
+
+/* Patterns that repeat across several components. One-off styles live in the JSX as utilities. */
+@layer components {
+  .surface { @apply min-w-0 rounded-card border border-line bg-surface p-4 sm:p-5; }
+  .stack { @apply grid content-start gap-3.5; }
+  .stack > button { @apply justify-self-start; }
+  .actions { @apply flex flex-wrap gap-2; }
+  .card-grid { @apply grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3; }
+  .venue-tools { @apply grid grid-cols-1 gap-4 sm:grid-cols-2; }
+  .dashboard-section { @apply mt-6; }
+  .dashboard-section > h2 { @apply mb-2.5; }
+  .page-heading { @apply mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5; }
+  .section-heading { @apply flex flex-wrap items-start justify-between gap-x-4 gap-y-2.5; }
+  .section-heading > div { @apply min-w-0; }
+
+  .secondary { @apply border-line bg-surface text-brand-dark hover:bg-tint; }
+  .danger { @apply border-line bg-surface text-danger hover:bg-danger-soft; }
+  .text-button { @apply min-h-7 justify-self-start bg-transparent px-0 py-0.5 text-left text-brand hover:bg-transparent hover:underline; }
+  .text-link { @apply text-sm font-semibold text-brand underline; }
+
+  .muted { @apply text-muted; }
+  .hint { @apply text-sm text-muted; }
+  .location-label { @apply text-xs font-bold tracking-wider text-brand; }
+  .field-error { @apply text-sm text-danger; }
+  .empty-state { @apply rounded-card border border-dashed border-field p-4.5 text-muted; }
+  .notice { @apply mb-4 rounded-control bg-brand-soft px-4 py-3 text-brand-dark; }
+  .notice.error { @apply bg-danger-soft text-danger; }
+  .stat { @apply mb-4 inline-flex items-center gap-3 rounded-xl bg-brand-soft px-4 py-2.5 font-bold text-brand-dark; }
+  .stat strong { @apply text-xl; }
+  .badge { @apply inline-block max-w-full rounded-full bg-line/60 px-2.5 py-0.5 text-xs/5 font-bold wrap-anywhere text-ink; }
+  .badge.positive { @apply bg-brand-soft text-brand-dark; }
+  .badge.warning { @apply bg-warning-soft text-warning; }
+  .check-filter { @apply flex min-h-11 cursor-pointer items-center gap-2; }
+
+  .compact-list { @apply divide-y divide-line; }
+  .compact-list > li { @apply flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 py-2.5 first:pt-0 last:pb-0; }
+  .compact-list > li > div:first-child { @apply min-w-0 flex-[1_1_9rem]; }
+  .summary-list { @apply grid gap-1.5 text-sm; }
+  .summary-list > div { @apply flex flex-wrap justify-between gap-x-2.5 gap-y-0.5; }
+  .summary-list dt { @apply text-muted; }
+  .summary-list dd { @apply min-w-0 font-semibold; }
+
+  /* The map creates its pins and buttons outside React, so they need real class names. */
+  .maplibregl-ctrl button { @apply min-h-0; }
+  .map-pin { @apply grid size-8.5 min-h-0 cursor-pointer p-0 place-items-center rounded-full border-2 border-muted bg-white text-muted shadow-md; }
+  .map-pin::after { content: ""; @apply size-2.5 rounded-full bg-current; }
+  .map-pin.partner { @apply border-white bg-brand text-white; }
+  .map-pin.selected { @apply outline-3 outline-offset-2 outline-gold; }
+}

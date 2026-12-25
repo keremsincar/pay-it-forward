@@ -1,0 +1,14 @@
+# Local database and secret key
+instance/
+
+# Installed packages and build output
+venv/
+.venv/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+
+# Local settings and system files
+.env
+.DS_Store
