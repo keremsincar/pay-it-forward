@@ -1,0 +1,279 @@
+{
+  "retrieved": "2026-12-18",
+  "osmSource": "https://www.openstreetmap.org/copyright",
+  "osmLicense": "ODbL 1.0",
+  "restaurants": [
+    {
+      "id": "node/10266099109",
+      "name": "Arapski Restoran Abuzadallah",
+      "latitude": 43.8293687,
+      "longitude": 18.3081035
+    },
+    {
+      "id": "node/12084987290",
+      "name": "BASH",
+      "latitude": 43.8302271,
+      "longitude": 18.3083844
+    },
+    {
+      "id": "node/14311826252",
+      "name": "Bash",
+      "latitude": 43.8441359,
+      "longitude": 18.3369979,
+      "address": "Džemala Bijedića 185"
+    },
+    {
+      "id": "node/2430646337",
+      "name": "Blažuj",
+      "latitude": 43.8429152,
+      "longitude": 18.2539897
+    },
+    {
+      "id": "node/683083613",
+      "name": "Brajlović",
+      "latitude": 43.8300085,
+      "longitude": 18.3038538
+    },
+    {
+      "id": "node/14311954152",
+      "name": "Burekdzinica",
+      "latitude": 43.8404671,
+      "longitude": 18.3364434
+    },
+    {
+      "id": "node/11423457803",
+      "name": "Burger King",
+      "latitude": 43.8292427,
+      "longitude": 18.3112297,
+      "address": "Butmirska cesta"
+    },
+    {
+      "id": "way/849700320",
+      "name": "Ćevabdžinica Brajlović br. 2",
+      "latitude": 43.8379639,
+      "longitude": 18.3172103
+    },
+    {
+      "id": "node/1293295155",
+      "name": "Čevabdžinica Ilidžanka",
+      "latitude": 43.8308396,
+      "longitude": 18.3080402
+    },
+    {
+      "id": "node/1840686317",
+      "name": "Ćevabdžinica Nera",
+      "latitude": 43.8412804,
+      "longitude": 18.3380055,
+      "address": "Aleja Bosne Srebrene 2"
+    },
+    {
+      "id": "node/10672617505",
+      "name": "Fastfood Nane",
+      "latitude": 43.8398453,
+      "longitude": 18.2576985,
+      "address": "26"
+    },
+    {
+      "id": "node/10262429309",
+      "name": "Gastro Pub 13",
+      "latitude": 43.840127,
+      "longitude": 18.3239837
+    },
+    {
+      "id": "node/4198907822",
+      "name": "Hotel Imzit",
+      "latitude": 43.8296566,
+      "longitude": 18.2958553,
+      "address": "IV Viteške brigade 1"
+    },
+    {
+      "id": "node/5175877527",
+      "name": "IChicken",
+      "latitude": 43.8311892,
+      "longitude": 18.3079881,
+      "address": "Harisa Merzića 3"
+    },
+    {
+      "id": "node/5224999821",
+      "name": "İstanbul Çiğköfte",
+      "latitude": 43.8393928,
+      "longitude": 18.3262423,
+      "address": "Latička 1"
+    },
+    {
+      "id": "directory/izvor-bosne-bazeni",
+      "name": "Izvor Bosne Restoran & Bazen",
+      "address": "Hrasnička cesta bb",
+      "latitude": 43.82222,
+      "longitude": 18.30703,
+      "sourceUrl": "https://bosnia-and-herzegovina.worldplaces.me/places-in-ilidza/41752577-bazeni-ilidza-izvor-bosne-restoran-and-bazen.html"
+    },
+    {
+      "id": "node/1262524999",
+      "name": "Karadeniz",
+      "latitude": 43.8331647,
+      "longitude": 18.3099818,
+      "address": "Rustem-pašina 16"
+    },
+    {
+      "id": "node/12085021689",
+      "name": "KFC",
+      "latitude": 43.8302618,
+      "longitude": 18.3091456,
+      "address": "Dr. Mustafe Pintola 2D"
+    },
+    {
+      "id": "node/7415412639",
+      "name": "Kilim",
+      "latitude": 43.8288926,
+      "longitude": 18.3050638
+    },
+    {
+      "id": "node/11077472571",
+      "name": "Konoba Stari Točak",
+      "latitude": 43.8325137,
+      "longitude": 18.3289392
+    },
+    {
+      "id": "directory/nase-mjesto",
+      "name": "Naše Mjesto",
+      "address": "Vlakovo 16, Ilidža",
+      "latitude": 43.8479,
+      "longitude": 18.247,
+      "sourceUrl": "https://bosnia-and-herzegovina.worldplaces.me/review/91526615-nase-mjesto-our-place-apartments-and-restaurant.html"
+    },
+    {
+      "id": "node/1307576631",
+      "name": "Neretva",
+      "latitude": 43.8309529,
+      "longitude": 18.3376027
+    },
+    {
+      "id": "node/10702980677",
+      "name": "Only One",
+      "latitude": 43.8289317,
+      "longitude": 18.311461
+    },
+    {
+      "id": "node/760304310",
+      "name": "Panera",
+      "latitude": 43.8158539,
+      "longitude": 18.3090931
+    },
+    {
+      "id": "node/3198796808",
+      "name": "Pizzeria Bingo",
+      "latitude": 43.8298881,
+      "longitude": 18.3071249,
+      "address": "Mala aleja 37"
+    },
+    {
+      "id": "way/1310854012",
+      "name": "Pizzeria Ildžis",
+      "latitude": 43.8245816,
+      "longitude": 18.3045368,
+      "address": "Velika aleja 3"
+    },
+    {
+      "id": "node/3362002168",
+      "name": "Pizzeria La Piacere",
+      "latitude": 43.8439515,
+      "longitude": 18.3240017,
+      "address": "Vitomira Lukića 6"
+    },
+    {
+      "id": "directory/pizzeria-riva",
+      "name": "Pizzeria Riva",
+      "address": "Samira Ćatovića Kobre 27",
+      "latitude": 43.82993,
+      "longitude": 18.30272,
+      "sourceUrl": "https://bosnia-and-herzegovina.worldplaces.me/review/93213599-pizzeria-riva.html"
+    },
+    {
+      "id": "node/2094046157",
+      "name": "Pizzeria Uspon",
+      "latitude": 43.8427935,
+      "longitude": 18.3313403,
+      "address": "Dr. Silve Rizvanbegović"
+    },
+    {
+      "id": "way/233635948",
+      "name": "Restaurant Labud",
+      "latitude": 43.8186432,
+      "longitude": 18.2693253
+    },
+    {
+      "id": "way/681271943",
+      "name": "Restaurant Vrelo Bosne",
+      "latitude": 43.8321868,
+      "longitude": 18.2692725,
+      "address": "Magistrala"
+    },
+    {
+      "id": "directory/aems",
+      "name": "Restoran AEMS",
+      "latitude": 43.831875,
+      "longitude": 18.305041,
+      "sourceUrl": "https://www.yellowpages.net/phone-387-33636023-breakfast-restaurant-Ilid%C5%BEa-BA40509.html"
+    },
+    {
+      "id": "node/5499897821",
+      "name": "Restoran Bosna",
+      "latitude": 43.8311155,
+      "longitude": 18.3099445,
+      "address": "Butmirska cesta 8"
+    },
+    {
+      "id": "node/4358019514",
+      "name": "Restoran Reuff",
+      "latitude": 43.8415756,
+      "longitude": 18.3381307,
+      "address": "Aleja Bosne Srebrene"
+    },
+    {
+      "id": "way/402509568",
+      "name": "Sahan",
+      "latitude": 43.8368299,
+      "longitude": 18.312913
+    },
+    {
+      "id": "node/2108629952",
+      "name": "Sarajka",
+      "latitude": 43.8301964,
+      "longitude": 18.2963046
+    },
+    {
+      "id": "node/9007902935",
+      "name": "Slatko iskušenje",
+      "latitude": 43.8398602,
+      "longitude": 18.3222755,
+      "address": "Džemala Bijedića 279"
+    },
+    {
+      "id": "node/12085021690",
+      "name": "Taco Bell",
+      "latitude": 43.8303547,
+      "longitude": 18.3090663,
+      "address": "Dr. Mustafe Pintola 2D"
+    },
+    {
+      "id": "node/4424355490",
+      "name": "Turkuazz cafe",
+      "latitude": 43.8291637,
+      "longitude": 18.3047397,
+      "address": "Hrasnička cesta 1"
+    },
+    {
+      "id": "way/1280702578",
+      "name": "Veranda by Morisco",
+      "latitude": 43.8397226,
+      "longitude": 18.3225951
+    },
+    {
+      "id": "node/11159733633",
+      "name": "Vrelo Bosne",
+      "latitude": 43.8210446,
+      "longitude": 18.2671888
+    }
+  ]
+}
