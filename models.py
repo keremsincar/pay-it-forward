@@ -4,6 +4,7 @@ from secrets import token_hex
 
 from flask_login import UserMixin
 from flask_sqlalchemy import SQLAlchemy
+from sqlalchemy import inspect
 
 db = SQLAlchemy()
 
@@ -14,14 +15,14 @@ CLAIM_PENDING = "bekliyor"
 CLAIM_REDEEMED = "teslim"
 CLAIM_EXPIRED = "expired"
 
-# Prices are in cents (fening), so 500 means 5.00 BAM.
+# Prices are in cents (fening), so 500 means 5.00 BAM. Photos are in frontend/public/meals.
 STARTER_MENU = (
-    ("Lentil soup", 500),
-    ("Chicken and rice", 1100),
-    ("Vegetable pasta", 900),
-    ("Grilled sandwich", 700),
-    ("Falafel wrap", 850),
-    ("Mixed salad", 650),
+    ("Lentil soup", 500, "Red lentils simmered with carrots, potatoes and fresh herbs.", "lentil-soup.jpg"),
+    ("Chicken and rice", 1100, "Tender chicken with yellow rice, peas and carrots.", "chicken-and-rice.jpg"),
+    ("Vegetable pasta", 900, "Tagliatelle tossed with asparagus, broad beans and peas.", "vegetable-pasta.jpg"),
+    ("Grilled sandwich", 700, "Golden toasted bread with melted cheese.", "grilled-sandwich.jpg"),
+    ("Falafel wrap", 850, "Crisp chickpea falafel wrapped in flatbread with fresh vegetables.", "falafel-wrap.jpg"),
+    ("Mixed salad", 650, "Garden greens and seasonal vegetables with a light dressing.", "mixed-salad.jpg"),
 )
 
 
@@ -55,6 +56,8 @@ class Offer(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     venue_id = db.Column(db.ForeignKey("venue.id"), nullable=False)
     title = db.Column(db.String(80), nullable=False)
+    description = db.Column(db.String(160))
+    photo = db.Column(db.String(80))
     normal_price = db.Column(db.Float, nullable=False)
     student_price = db.Column(db.Float, nullable=False)
     active = db.Column(db.Boolean, nullable=False, default=True, server_default=db.true())
@@ -141,6 +144,24 @@ def write_transaction():
 
 def add_starter_menu(venue_id):
     db.session.add_all([
-        Offer(venue_id=venue_id, title=title, normal_price=cents / 100, student_price=cents / 100)
-        for title, cents in STARTER_MENU
+        Offer(venue_id=venue_id, title=title, description=description, photo=photo,
+              normal_price=cents / 100, student_price=cents / 100)
+        for title, cents, description, photo in STARTER_MENU
     ])
+
+
+def initialize_database():
+    """Create missing tables, then add the meal detail columns to a database made by an earlier version."""
+    with db.engine.begin() as connection:
+        # Take the write lock first, so two processes starting together cannot both add a column.
+        connection.exec_driver_sql("BEGIN IMMEDIATE")
+        db.metadata.create_all(connection)
+        columns = {column["name"] for column in inspect(connection).get_columns("offer")}
+        for field, size in (("description", 160), ("photo", 80)):
+            if field in columns:
+                continue
+            connection.exec_driver_sql(f"ALTER TABLE offer ADD COLUMN {field} VARCHAR({size})")
+            # Runs only when the column is new, so a restaurant's later edits are never overwritten.
+            for title, _, description, photo in STARTER_MENU:
+                value = description if field == "description" else photo
+                connection.execute(db.update(Offer).where(Offer.title == title).values({field: value}))
