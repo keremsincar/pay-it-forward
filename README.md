@@ -32,7 +32,7 @@ All payments are simulated. The app never sends or stores a full card number or 
 | React Router 7 | Pages, browser back button, shareable meal pass links |
 | Tailwind CSS 4 | Styling, with design tokens in `frontend/src/style.css` |
 | Vite 6 | Development server and build |
-| Leaflet, OpenStreetMap | Restaurant map |
+| MapLibre GL JS, OpenFreeMap | 3D restaurant map, no API key needed |
 | jsQR | Reading QR codes from the camera or an image |
 | Flask 3, Flask-Login | JSON API, cookie sessions, role checks |
 | SQLite, SQLAlchemy | Data and transactions |
@@ -80,6 +80,14 @@ To start again, stop the API, delete `instance/askida.db` and run `seed-demo` on
 ### Scan with a phone
 
 Run `npm run dev -- --host`, then create the QR code. It uses the computer's network address, so a phone on the same Wi-Fi can open the meal pass. Live camera scanning inside the app needs HTTPS or localhost; on a phone over plain HTTP the Scan QR button opens the phone's camera to take a photo instead.
+
+## Map and meal photos
+
+The map tiles come from [OpenFreeMap](https://openfreemap.org/), with data from [OpenMapTiles](https://openmaptiles.org/) and [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Drag the compass button to rotate or tilt the map. 3D buildings appear from zoom level 14. The map needs WebGL and an internet connection; the restaurant list works without them.
+
+The six photos in `frontend/public/meals/` were generated with AI (ImageGen) for this demo, so they don't show real dishes from a restaurant. Restaurant owners choose from these photos; the app has no file upload.
+
+A database from an earlier version still works. When the API starts, it adds the missing meal description and photo columns and leaves existing data unchanged.
 
 ## Tests
 
